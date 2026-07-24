@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wanderland Organizer — Web
+
+Marketing website for Wanderland Organizer, a Thai full-service event company (Event Organizer, Event Technology, Creative Production).
 
 ## Getting Started
 
-First, run the development server:
+Requirements: Node.js, npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+There is no separate `docs/`, `knowledge/`, or `specs/` directory yet — all engineering conventions currently live in:
 
-## Learn More
+- [AGENTS.md](AGENTS.md) — required reading before writing code. This project runs a Next.js version with breaking changes from the version most tooling/training data assumes; consult `node_modules/next/dist/docs/` for the APIs actually available.
+- [CLAUDE.md](CLAUDE.md) — AI-assistant instructions (imports `AGENTS.md`).
 
-To learn more about Next.js, take a look at the following resources:
+## Technologies
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Next.js](https://nextjs.org) 16 (App Router)
+- React 19
+- TypeScript 5
+- Tailwind CSS 4
+- ESLint 9 (`eslint-config-next`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Major Modules
 
-## Deploy on Vercel
+- `app/` — routes: home, `about`, `article-1`…`article-5` (articles), `service-creative-production`, `service-end-to-end`, `service-event-organizer`, `service-event-technology`
+- `components/` — shared UI (header/footer, hero, CTA banner, reveal-on-scroll, service list, article callouts)
+- `components/home/` — homepage sections (hero, why-us, services, blog carousel, contact)
+- `public/assets/` — images and icons
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Commands
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve a production build |
+| `npm run lint` | Lint the codebase |
+| `/audit` (Claude Code) | Run type-check, lint, and build together and report errors |
+
+## Status
+
+Active early-stage development. Git history currently has a single commit (`Initial commit from Create Next App`); all pages, components, and assets are uncommitted work in progress. No CI, tests, or deployment configuration exist yet.
