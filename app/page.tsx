@@ -1,4 +1,4 @@
-import HomeHeader from "@/components/home/HomeHeader";
+import SimpleHeader from "@/components/SimpleHeader";
 import HeroSection from "@/components/home/HeroSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import WhySection from "@/components/home/WhySection";
@@ -9,7 +9,7 @@ import HomeFooter from "@/components/home/HomeFooter";
 export default function Home() {
   return (
     <>
-      <HomeHeader />
+      <SimpleHeader />
       <main>
         <HeroSection />
         <ServicesSection />

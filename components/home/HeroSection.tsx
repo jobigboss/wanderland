@@ -31,15 +31,15 @@ export default function HeroSection() {
       <div className="relative z-2 mx-auto w-full max-w-[1240px] px-6 text-center min-[901px]:px-12 min-[901px]:text-left">
         <div className="mx-auto max-w-[620px] min-[901px]:mx-0">
           <h1
-            className="animate-upfade text-[clamp(2rem,4.6vw,3.6rem)] leading-[1.2] font-bold tracking-[-.01em] opacity-0 [text-shadow:0_2px_20px_rgba(0,0,0,.65),0_0_3px_rgba(0,0,0,.5)]"
+            className="animate-upfade text-[clamp(1.83rem,4.2vw,3.3rem)] leading-[1.2] font-bold tracking-[-.01em] opacity-0 [text-shadow:0_2px_20px_rgba(0,0,0,.65),0_0_3px_rgba(0,0,0,.5)]"
             style={{ animationDelay: ".18s" }}
           >
-            ให้ทุกงานของคุณ กลายเป็น
+            <span className="min-[901px]:whitespace-nowrap">ให้ทุกงานของคุณ กลายเป็น</span>
             <br />
             <span className="text-blue px-[.04em]">ดินแดน แห่งประสบการณ์</span>
           </h1>
 
-          <p className="mt-[1.6em] mb-[2.2em] text-[clamp(1rem,1.6vw,1.3rem)] leading-[1.8] font-light text-[#c4c8cb] [text-shadow:0_2px_20px_rgba(0,0,0,.65),0_0_3px_rgba(0,0,0,.5)]">
+          <p className="mt-[1.6em] mb-[2.2em] text-[clamp(.92rem,1.46vw,1.19rem)] leading-[1.8] font-light text-[#c4c8cb] [text-shadow:0_2px_20px_rgba(0,0,0,.65),0_0_3px_rgba(0,0,0,.5)]">
             <span className="block translate-y-4 animate-lineup opacity-0" style={{ animationDelay: ".40s" }}>
               <span className="text-[1.34em] font-semibold text-blue">วันเดอร์แลนด์</span> ผู้ให้บริการจัดงานอีเว้นต์
               <span className="font-medium text-blue-glow">ครบวงจร</span> ออกแบบ วางแผน

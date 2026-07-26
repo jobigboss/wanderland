@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import logo from "@/public/assets/logo-wanderland.png";
 import { SITE_CONFIG } from "@/lib/site-config";
 import TrackedLink from "@/components/analytics/TrackedLink";
@@ -17,18 +17,36 @@ const MENU = [
 
 export default function SimpleHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeMenu = () => setOpen(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] border-b border-line bg-black/78 backdrop-blur-md">
+    <header
+      className={`fixed inset-x-0 top-0 z-[60] border-b bg-black/78 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
+        scrolled ? "border-line shadow-[0_8px_30px_rgba(0,0,0,.35)]" : "border-transparent"
+      }`}
+    >
       <div className="mx-auto flex h-[74px] max-w-[1240px] items-center justify-between px-7">
-        <Link href="/#home" className="flex min-h-11 items-center" onClick={closeMenu}>
-          <Image src={logo} alt={SITE_CONFIG.name} className="h-[38px] w-auto" priority />
+        <Link href="/#home" className="group flex min-h-11 items-center" onClick={closeMenu}>
+          <Image
+            src={logo}
+            alt={SITE_CONFIG.name}
+            className="h-[38px] w-auto transition-[filter,transform] duration-300 group-hover:scale-105 group-hover:[filter:drop-shadow(0_0_10px_rgba(26,188,211,.55))]"
+            priority
+          />
         </Link>
-        <nav className="hidden gap-[30px] text-[.95rem] font-light text-[#d8dbdd] md:flex">
+        <nav className="hidden gap-[34px] text-[.95rem] font-medium tracking-[.02em] text-[#d8dbdd] md:flex">
           {MENU.map((item) => (
-            <Link key={item.href} href={item.href} className="transition-colors hover:text-blue">
+            <Link key={item.href} href={item.href} className="group relative py-2 transition-colors hover:text-blue">
               {item.label}
+              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-blue transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </Link>
           ))}
         </nav>
@@ -36,7 +54,7 @@ export default function SimpleHeader() {
           href="/#contact"
           event="cta_click"
           eventPayload={{ cta_id: "consult_free", cta_location: "simple_header" }}
-          className="hidden min-h-11 items-center rounded-full bg-blue px-6 py-[11px] text-[.92rem] font-semibold text-[#02181c] transition hover:-translate-y-0.5 hover:bg-blue-bright md:inline-flex"
+          className="hidden min-h-11 items-center rounded-full bg-blue px-6 py-[11px] text-[.92rem] font-semibold text-[#02181c] transition hover:-translate-y-0.5 hover:bg-blue-bright hover:shadow-[0_6px_24px_rgba(26,188,211,.4)] md:inline-flex"
         >
           ปรึกษาฟรี
         </TrackedLink>
@@ -55,7 +73,7 @@ export default function SimpleHeader() {
       </div>
 
       {open && (
-        <nav className="flex max-h-[calc(100vh-74px)] flex-col overflow-auto border-t border-line bg-[#0a0b0d] px-7 pt-2.5 pb-5 text-[1.1rem] md:hidden">
+        <nav className="animate-menu-in flex max-h-[calc(100vh-74px)] flex-col overflow-auto border-t border-line bg-[#0a0b0d] px-7 pt-2.5 pb-5 text-[1.1rem] md:hidden">
           {MENU.map((item) => (
             <Link
               key={item.href}
