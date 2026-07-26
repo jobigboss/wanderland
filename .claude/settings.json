@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(tee /tmp/lint_out.txt)",
-      "Bash(echo \"EXIT:$?\")"
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(node config-error-test.mjs)",
+      "Bash(lsof -ti:8787)"
     ]
   }
 }

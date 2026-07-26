@@ -15,21 +15,21 @@ export default function HomeFooter() {
           </p>
         </div>
         <div>
-          <h5 className="mb-4 text-[1rem] font-medium tracking-[.02em] text-white">ติดตามเรา</h5>
+          <h3 className="mb-4 text-[1rem] font-medium tracking-[.02em] text-white">ติดตามเรา</h3>
           <div className="flex flex-wrap gap-3">
             <a
               href={SITE_CONFIG.facebook.href}
               target="_blank"
               rel="noopener"
               aria-label="Facebook"
-              className="grid h-9 w-9 place-items-center rounded-full transition hover:-translate-y-0.75 hover:brightness-110"
+              className="grid h-11 w-11 place-items-center rounded-full transition hover:-translate-y-0.75 hover:brightness-110"
             >
-              <Image src={icFb} alt="Facebook" className="h-9 w-9 object-contain" />
+              <Image src={icFb} alt="" className="h-9 w-9 object-contain" />
             </a>
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-11.5 flex max-w-[1240px] flex-wrap justify-between gap-3 border-t border-line pt-6.5 text-[.965rem] text-[#5d6266]">
+      <div className="mx-auto mt-11.5 flex max-w-[1240px] flex-wrap justify-between gap-3 border-t border-line pt-6.5 text-[.965rem] text-muted">
         <span>© 2026 {SITE_CONFIG.legalName} · สงวนลิขสิทธิ์</span>
         <span>Event · Exhibition · Seminar · Booth Organizer</span>
       </div>

@@ -7,9 +7,9 @@ type MoreArticlesProps = {
 export default function MoreArticles({ items }: MoreArticlesProps) {
   return (
     <section className="mx-auto mt-5 max-w-[780px] border-t border-line px-7 pt-9">
-      <h3 className="mb-4.5 text-[.8rem] font-medium tracking-[.18em] text-muted uppercase">
+      <h2 className="mb-4.5 text-[.8rem] font-medium tracking-[.18em] text-muted uppercase">
         อ่านบทความอื่น
-      </h3>
+      </h2>
       {items.map((item) => (
         <Link
           key={item.href}

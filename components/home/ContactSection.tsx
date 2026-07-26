@@ -10,8 +10,14 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { CONTACT_REQUIRED_FIELDS } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics/events";
 
+// Cloudflare Worker replacing the missing app/api/contact/route.ts on static
+// export — see the RCA/Solution Design and Implementation Design docs. Public
+// (NEXT_PUBLIC_) because it's read client-side and baked in at build time;
+// the Worker URL itself isn't sensitive.
+const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+
 function fieldClass(invalid: boolean) {
-  return `w-full rounded-[10px] border bg-bg-2 px-4 py-3.5 font-[inherit] text-[1.075rem] text-white transition focus:outline-none focus:border-blue ${
+  return `w-full rounded-[10px] border bg-bg-2 px-4 py-3.5 font-[inherit] text-[1.075rem] text-white transition focus:outline-none focus:ring-2 focus:ring-blue focus:border-blue ${
     invalid ? "border-[#ff6b6b]" : "border-line"
   }`;
 }
@@ -52,12 +58,19 @@ export default function ContactSection() {
 
     setShowOk(false);
     setShowError(false);
+
+    if (!CONTACT_ENDPOINT) {
+      trackEvent("form_error", { form_id: "contact_section", reason: "submit_failed" });
+      setShowError(true);
+      return;
+    }
+
     setSubmitting(true);
 
     const payload = Object.fromEntries(new FormData(form).entries());
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -97,24 +110,50 @@ export default function ContactSection() {
 
         <Reveal className="mt-12.5 grid grid-cols-1 gap-8 min-[1025px]:grid-cols-2 min-[1025px]:gap-13.5">
           <form ref={formRef} noValidate onSubmit={handleSubmit}>
+            {/* Honeypot: real visitors never see or fill this; a filled value
+                signals a bot to the Worker. display:none removes it from
+                layout, tab order, and the accessibility tree all at once. */}
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" />
             <div className="mb-4.5">
-              <label className="mb-2 block text-[.965rem] text-muted">ชื่อ-นามสกุล *</label>
-              <input name="name" placeholder="ชื่อของคุณ" className={fieldClass(!!invalid.name)} />
-              {invalid.name && <div className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกชื่อ</div>}
+              <label htmlFor="contact-name" className="mb-2 block text-[.965rem] text-muted">ชื่อ-นามสกุล *</label>
+              <input
+                id="contact-name"
+                name="name"
+                placeholder="ชื่อของคุณ"
+                aria-invalid={!!invalid.name}
+                aria-describedby={invalid.name ? "contact-name-error" : undefined}
+                className={fieldClass(!!invalid.name)}
+              />
+              {invalid.name && <div id="contact-name-error" className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกชื่อ</div>}
             </div>
             <div className="mb-4.5">
-              <label className="mb-2 block text-[.965rem] text-muted">เบอร์ติดต่อ / LINE *</label>
-              <input name="phone" placeholder="08x-xxx-xxxx" className={fieldClass(!!invalid.phone)} />
-              {invalid.phone && <div className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกเบอร์ติดต่อ</div>}
+              <label htmlFor="contact-phone" className="mb-2 block text-[.965rem] text-muted">เบอร์ติดต่อ / LINE *</label>
+              <input
+                id="contact-phone"
+                name="phone"
+                placeholder="08x-xxx-xxxx"
+                aria-invalid={!!invalid.phone}
+                aria-describedby={invalid.phone ? "contact-phone-error" : undefined}
+                className={fieldClass(!!invalid.phone)}
+              />
+              {invalid.phone && <div id="contact-phone-error" className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกเบอร์ติดต่อ</div>}
             </div>
             <div className="mb-4.5">
-              <label className="mb-2 block text-[.965rem] text-muted">อีเมล *</label>
-              <input name="email" type="email" placeholder="you@email.com" className={fieldClass(!!invalid.email)} />
-              {invalid.email && <div className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกอีเมลให้ถูกต้อง</div>}
+              <label htmlFor="contact-email" className="mb-2 block text-[.965rem] text-muted">อีเมล *</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                placeholder="you@email.com"
+                aria-invalid={!!invalid.email}
+                aria-describedby={invalid.email ? "contact-email-error" : undefined}
+                className={fieldClass(!!invalid.email)}
+              />
+              {invalid.email && <div id="contact-email-error" className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกอีเมลให้ถูกต้อง</div>}
             </div>
             <div className="mb-4.5">
-              <label className="mb-2 block text-[.965rem] text-muted">ประเภทงาน</label>
-              <select name="type" className={fieldClass(false)}>
+              <label htmlFor="contact-type" className="mb-2 block text-[.965rem] text-muted">ประเภทงาน</label>
+              <select id="contact-type" name="type" className={fieldClass(false)}>
                 <option>Event Organizer</option>
                 <option>Exhibition / Booth</option>
                 <option>Seminar &amp; Conference</option>
@@ -124,14 +163,17 @@ export default function ContactSection() {
               </select>
             </div>
             <div className="mb-4.5">
-              <label className="mb-2 block text-[.965rem] text-muted">รายละเอียดงาน *</label>
+              <label htmlFor="contact-msg" className="mb-2 block text-[.965rem] text-muted">รายละเอียดงาน *</label>
               <textarea
+                id="contact-msg"
                 name="msg"
                 rows={4}
                 placeholder="เล่าคร่าวๆ เช่น วันงาน จำนวนคน งบประมาณ"
+                aria-invalid={!!invalid.msg}
+                aria-describedby={invalid.msg ? "contact-msg-error" : undefined}
                 className={fieldClass(!!invalid.msg)}
               />
-              {invalid.msg && <div className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกรายละเอียด</div>}
+              {invalid.msg && <div id="contact-msg-error" className="mt-1.5 text-[.925rem] text-[#ff6b6b]">กรุณากรอกรายละเอียด</div>}
             </div>
             <button
               type="submit"
@@ -219,6 +261,7 @@ export default function ContactSection() {
             </div>
             <div className="mt-4.5 h-55 overflow-hidden rounded-2xl border border-line [filter:invert(.92)_hue-rotate(180deg)_contrast(.9)]">
               <iframe
+                title="แผนที่ตั้งสำนักงาน Wanderland Organizer"
                 loading="lazy"
                 src="https://maps.google.com/maps?q=13.6709064,100.4734333&z=16&output=embed"
                 className="h-full w-full border-0"

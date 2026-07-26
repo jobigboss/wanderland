@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type PageHeroProps = {
@@ -37,9 +38,14 @@ export default function PageHero({
       className="relative flex items-end overflow-hidden"
       style={{ minHeight }}
     >
-      <div
-        className="absolute inset-0 scale-[1.02] bg-cover"
-        style={{ backgroundImage: `url(${bgImage})`, backgroundPosition: bgPosition }}
+      <Image
+        src={bgImage}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="scale-[1.02] object-cover"
+        style={{ objectPosition: bgPosition }}
       />
       <div className="absolute inset-0" style={{ background: GRADIENTS[variant] }} />
       <div className="relative z-10 mx-auto w-full max-w-[960px] px-7 pb-13.5">

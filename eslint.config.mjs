@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate Worker project with its own tsconfig/eslint config — see workers/contact/.
+    "workers/**",
   ]),
 ]);
 

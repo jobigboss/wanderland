@@ -13,7 +13,7 @@ export default function CtaBanner() {
         href="/#contact"
         event="cta_click"
         eventPayload={{ cta_id: "consult_free", cta_location: "cta_banner" }}
-        className="inline-block rounded-full bg-blue px-6 py-[11px] text-[.92rem] font-semibold text-[#02181c] transition hover:-translate-y-0.5 hover:bg-blue-bright"
+        className="inline-flex min-h-11 items-center rounded-full bg-blue px-6 py-[11px] text-[.92rem] font-semibold text-[#02181c] transition hover:-translate-y-0.5 hover:bg-blue-bright"
       >
         ขอใบเสนอราคาฟรี
       </TrackedLink>

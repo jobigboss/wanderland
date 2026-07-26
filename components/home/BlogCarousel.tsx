@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import Reveal from "@/components/Reveal";
@@ -55,7 +56,7 @@ export default function BlogCarousel() {
   return (
     <section id="blog" className="bg-cream py-15 text-cream-ink min-[901px]:py-30">
       <div className="mx-auto max-w-[1240px] px-7">
-        <span className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-green uppercase">
+        <span className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-green-text uppercase">
           Blog
         </span>
         <h2 className="text-[clamp(2.125rem,5.4vw,4.325rem)] leading-[1.04] font-bold tracking-[-.01em] text-[#171a1d] uppercase">
@@ -74,19 +75,18 @@ export default function BlogCarousel() {
                 onClick={() => trackEvent("select_content", { content_type: "article", item_id: p.href })}
                 className="flex flex-none basis-[clamp(260px,80vw,330px)] flex-col overflow-hidden rounded-2xl border border-black/7 bg-[#fffdf9] shadow-[0_10px_26px_rgba(0,0,0,.07)] transition-all duration-300 [scroll-snap-align:start] hover:-translate-y-1.5 hover:shadow-[0_18px_38px_rgba(0,0,0,.12)]"
               >
-                <div
-                  className="h-50 overflow-hidden bg-cover bg-center transition-transform duration-400"
-                  style={{ backgroundImage: `url(${p.img})` }}
-                />
+                <div className="relative h-50 overflow-hidden transition-transform duration-400">
+                  <Image src={p.img} alt="" fill sizes="(min-width: 640px) 330px, 80vw" className="object-cover" />
+                </div>
                 <div className="flex flex-1 flex-col p-5.5 pb-6">
-                  <div className="inline-block self-start rounded-full bg-green/12 px-3 py-1.25 text-[.72rem] font-semibold tracking-[.1em] text-green uppercase">
+                  <div className="inline-block self-start rounded-full bg-green/12 px-3 py-1.25 text-[.72rem] font-semibold tracking-[.1em] text-green-text uppercase">
                     {p.cat}
                   </div>
-                  <h4 className="mt-3.5 mb-2 line-clamp-2 text-[1.2rem] leading-[1.4] font-semibold text-[#171a1d]">
+                  <h3 className="mt-3.5 mb-2 line-clamp-2 text-[1.2rem] leading-[1.4] font-semibold text-[#171a1d]">
                     {p.title}
-                  </h4>
+                  </h3>
                   <p className="line-clamp-2 text-[.95rem] leading-[1.6] font-light text-cream-muted">{p.desc}</p>
-                  <span className="mt-4 text-[.86rem] font-semibold text-green">อ่านต่อ →</span>
+                  <span className="mt-4 text-[.86rem] font-semibold text-green-text">อ่านต่อ →</span>
                 </div>
               </Link>
             ))}
@@ -105,7 +105,7 @@ export default function BlogCarousel() {
               type="button"
               aria-label="ถัดไป"
               onClick={() => scroll(1)}
-              className="grid h-13.5 w-13.5 place-items-center rounded-full border-[1.5px] border-green text-[1.4rem] text-green transition hover:bg-green hover:text-white"
+              className="grid h-13.5 w-13.5 place-items-center rounded-full border-[1.5px] border-green text-[1.4rem] text-green-text transition hover:bg-green hover:text-white"
             >
               &#8594;
             </button>

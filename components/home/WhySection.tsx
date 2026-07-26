@@ -12,9 +12,9 @@ export default function WhySection() {
   return (
     <section id="about" className="border-y border-line bg-bg-2 py-15 min-[901px]:py-30">
       <div className="mx-auto max-w-[1240px] px-7">
-        <span className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-blue uppercase">
+        <h2 className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-blue uppercase">
           Why Choose Us
-        </span>
+        </h2>
         <div className="mt-12.5 grid grid-cols-1 items-center gap-9 min-[1025px]:grid-cols-2 min-[1025px]:gap-15">
           <Reveal>
             <p className="text-[1.475rem] leading-[1.6] font-light">
@@ -23,7 +23,7 @@ export default function WhySection() {
             </p>
             <Link
               href="/about"
-              className="mt-6.5 inline-block rounded-full border border-[#3a3d40] px-6 py-[11px] text-[1.045rem] font-medium text-white transition hover:border-blue hover:text-blue"
+              className="mt-6.5 inline-flex min-h-11 items-center rounded-full border border-[#3a3d40] px-6 py-[11px] text-[1.045rem] font-medium text-white transition hover:border-blue hover:text-blue"
             >
               อ่านเพิ่มเติมเกี่ยวกับเรา →
             </Link>

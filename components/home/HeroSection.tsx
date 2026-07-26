@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function HeroSection() {
@@ -10,9 +11,13 @@ export default function HeroSection() {
       }}
     >
       <div className="absolute inset-0 z-0 animate-hero-fade">
-        <div
-          className="absolute inset-0 scale-[1.02] bg-cover bg-center animate-hero-zoom"
-          style={{ backgroundImage: "url(/assets/hero-bg.jpg)" }}
+        <Image
+          src="/assets/hero-bg.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="scale-[1.02] object-cover animate-hero-zoom"
         />
         <div
           className="absolute inset-0"
@@ -53,13 +58,13 @@ export default function HeroSection() {
           >
             <Link
               href="/#services"
-              className="animate-btn-pulse inline-flex items-center gap-2 rounded-full bg-blue px-8 py-[.85em] text-[1rem] font-medium text-[#02181c] transition hover:-translate-y-0.5 hover:bg-blue-bright"
+              className="animate-btn-pulse inline-flex min-h-11 items-center gap-2 rounded-full bg-blue px-8 py-[.85em] text-[1rem] font-medium text-[#02181c] transition hover:-translate-y-0.5 hover:bg-blue-bright"
             >
               ดูบริการของเรา
             </Link>
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[#3a3d40] px-8 py-[.85em] text-[1rem] font-medium text-white transition hover:border-blue hover:text-blue"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#3a3d40] px-8 py-[.85em] text-[1rem] font-medium text-white transition hover:border-blue hover:text-blue"
             >
               เริ่มงานกับเรา
             </Link>
