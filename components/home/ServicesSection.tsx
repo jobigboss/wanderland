@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import TrackedLink from "@/components/analytics/TrackedLink";
 
@@ -37,7 +38,7 @@ export default function ServicesSection() {
     <section id="services" className="bg-cream py-15 text-cream-ink min-[901px]:py-30">
       <div className="mx-auto max-w-[1240px] px-7">
         <Reveal>
-          <span className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-green uppercase">
+          <span className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-green-text uppercase">
             Our Services
           </span>
           <h2 className="text-[clamp(2.125rem,5.4vw,4.325rem)] leading-[1.04] font-bold tracking-[-.01em] text-[#171a1d] uppercase">
@@ -47,13 +48,17 @@ export default function ServicesSection() {
       </div>
 
       <div className="mx-auto mt-12.5 max-w-[1240px] px-1.5">
-        <div className="svc-row grid grid-cols-2 gap-6 px-5 min-[521px]:grid-cols-2 min-[1025px]:grid-cols-4">
+        <div className="svc-row grid grid-cols-1 gap-6 px-5 min-[481px]:grid-cols-2 min-[1025px]:grid-cols-4">
           {SERVICES.map((s) => (
             <Reveal key={s.href} className="svc group">
-              <div
-                className="relative mb-4 aspect-[4/5] overflow-hidden rounded-xl bg-cover bg-center shadow-[0_8px_22px_rgba(0,0,0,.1)] transition-transform duration-400 group-hover:scale-[1.03] group-hover:shadow-[0_0_0_2px_var(--color-blue),0_16px_40px_rgba(26,188,211,.45)]"
-                style={{ backgroundImage: `url(${s.img})` }}
-              >
+              <div className="relative mb-4 aspect-[4/5] overflow-hidden rounded-xl shadow-[0_8px_22px_rgba(0,0,0,.1)] transition-transform duration-400 group-hover:scale-[1.03] group-hover:shadow-[0_0_0_2px_var(--color-blue),0_16px_40px_rgba(26,188,211,.45)]">
+                <Image
+                  src={s.img}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1025px) 25vw, (min-width: 481px) 50vw, 100vw"
+                  className="object-cover"
+                />
                 <TrackedLink
                   href={s.href}
                   event="select_content"

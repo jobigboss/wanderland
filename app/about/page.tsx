@@ -118,7 +118,7 @@ export default function AboutPage() {
               <div key={m.n} className="flex items-start gap-4.5 rounded-2xl border border-line bg-white/3 px-5.5 py-5">
                 <span className="flex-none basis-8 text-[1.1rem] font-bold text-blue">{m.n}</span>
                 <div>
-                  <h4 className="mb-1 text-[1.12rem] font-semibold text-white">{m.title}</h4>
+                  <h3 className="mb-1 text-[1.12rem] font-semibold text-white">{m.title}</h3>
                   <p className="text-[1rem] leading-[1.7] font-light text-muted">{m.desc}</p>
                 </div>
               </div>
@@ -150,7 +150,7 @@ export default function AboutPage() {
                   {v.l}
                 </span>
                 <div>
-                  <h4 className="mb-0.75 text-[1.05rem] font-semibold text-white">{v.title}</h4>
+                  <h3 className="mb-0.75 text-[1.05rem] font-semibold text-white">{v.title}</h3>
                   <p className="text-[.95rem] leading-[1.6] font-light text-muted">{v.desc}</p>
                 </div>
               </div>
