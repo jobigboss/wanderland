@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tee /tmp/lint_out.txt)",
+      "Bash(echo \"EXIT:$?\")"
+    ]
+  }
+}
