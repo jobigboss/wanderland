@@ -17,7 +17,7 @@ export const SERVICES: Service[] = [
     tag: "เปลี่ยนทุกไอเดียให้กลายเป็นประสบการณ์ที่น่าจดจำ",
     description:
       "Wanderland Organizer รับจัดงานอีเวนต์แบบครบวงจร ตั้งแต่ Concept Design วางแผน บริหารงบประมาณ ประสานงาน จนถึงดำเนินงานวันจริง",
-    bgImage: "/assets/service-event-organizer.jpg",
+    bgImage: "/assets/service-event-organizer.webp",
     intro: [
       "Wanderland Organizer ให้บริการจัดงานอีเวนต์แบบครบวงจร ตั้งแต่การวางแนวคิด (Concept Design) การวางแผน การบริหารงบประมาณ การประสานงาน ไปจนถึงการดำเนินงานในวันจริง เพื่อให้ทุกงานเป็นไปอย่างราบรื่นและสร้างความประทับใจสูงสุด",
       "เราเชื่อว่า ทุกงานมีเรื่องราวที่แตกต่างกัน จึงออกแบบงานให้สอดคล้องกับวัตถุประสงค์ งบประมาณ และภาพลักษณ์ของลูกค้า ไม่ว่าจะเป็นงานขนาดเล็กหรือขนาดใหญ่ เราให้ความสำคัญกับทุกรายละเอียด เพื่อให้งานของคุณโดดเด่น มีเอกลักษณ์ และสร้างประสบการณ์ที่ผู้ร่วมงานจะจดจำ",
@@ -45,7 +45,7 @@ export const SERVICES: Service[] = [
     tag: "ยกระดับงานอีเวนต์ด้วยเทคโนโลยีที่ทันสมัย",
     description:
       "Wanderland Organizer ให้บริการ Event Technology — ระบบลงทะเบียนออนไลน์ QR Check-in, Event Website/App, E-Certificate, Live Dashboard และอื่นๆ ครบวงจร",
-    bgImage: "/assets/service-event-technology.jpg",
+    bgImage: "/assets/service-event-technology.webp",
     intro: [
       "ปัจจุบัน งานอีเวนต์ไม่ได้มีเพียงเวทีและผู้เข้าร่วมงาน แต่ยังต้องอาศัยเทคโนโลยีที่ช่วยให้การจัดงานมีประสิทธิภาพ รวดเร็ว และสร้างประสบการณ์ที่ดีให้กับผู้เข้าร่วม",
       "Wanderland Organizer ให้บริการพัฒนาโซลูชันด้าน Event Technology ที่ออกแบบเฉพาะสำหรับแต่ละงาน ช่วยลดขั้นตอนการทำงาน เพิ่มความแม่นยำของข้อมูล และช่วยให้ผู้จัดงานสามารถบริหารจัดการได้อย่างมืออาชีพ",
@@ -74,7 +74,7 @@ export const SERVICES: Service[] = [
     tag: "สร้างสรรค์ทุกเรื่องราว ผ่านงานภาพและสื่อคุณภาพ",
     description:
       "Wanderland Organizer ให้บริการ Creative Production — ถ่ายภาพ/วิดีโองานอีเวนต์ Highlight, After Movie, Live Streaming, Drone, Motion Graphic และผลิตสื่อครบวงจร",
-    bgImage: "/assets/service-creative-production.jpg",
+    bgImage: "/assets/service-creative-production.webp",
     intro: [
       "ทุกภาพ ทุกวิดีโอ และทุกสื่อประชาสัมพันธ์ คือภาพลักษณ์ของแบรนด์และความทรงจำของงานอีเวนต์ เราจึงให้ความสำคัญกับการผลิตสื่อที่สามารถถ่ายทอดเรื่องราว อารมณ์ และตัวตนของลูกค้าได้อย่างครบถ้วน",
       "ทีม Creative Production ของ Wanderland Organizer พร้อมให้บริการตั้งแต่การวางแนวคิด การเขียนบท การถ่ายทำ ไปจนถึงการตัดต่อและผลิตสื่อในรูปแบบต่าง ๆ ด้วยอุปกรณ์มาตรฐานระดับมืออาชีพ",

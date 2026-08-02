@@ -12,7 +12,7 @@ export default function HeroSection() {
     >
       <div className="absolute inset-0 z-0 animate-hero-fade">
         <Image
-          src="/assets/hero-bg.jpg"
+          src="/assets/hero-bg.webp"
           alt=""
           fill
           priority

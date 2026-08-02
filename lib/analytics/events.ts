@@ -25,8 +25,9 @@ type EventPayloads = {
   page_view: { page_path: string; page_title?: string };
 
   /** Contact form submitted and confirmed accepted by the backend
-   *  (app/api/contact/route.ts returned ok: true). Never fire this from an
-   *  optimistic UI state — see ContactSection.tsx for why that was a bug. */
+   *  (the Cloudflare Worker in workers/contact/src/index.ts returned
+   *  ok: true). Never fire this from an optimistic UI state — see
+   *  ContactSection.tsx for why that was a bug. */
   generate_lead: { form_id: "contact_section"; event_category: string };
 
   /** Client-side validation failed, or the backend rejected/failed the

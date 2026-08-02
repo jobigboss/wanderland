@@ -75,7 +75,7 @@ export default function ServiceEndToEndPage() {
         tag="ครบทุกขั้นตอน ตั้งแต่แนวคิดแรก…จนถึงความประทับใจสุดท้าย"
         backHref="/#services"
         backLabel="กลับไปหน้าบริการ"
-        bgImage="/assets/service-end-to-end.jpg"
+        bgImage="/assets/service-end-to-end.webp"
         bgPosition="center 30%"
       />
 
