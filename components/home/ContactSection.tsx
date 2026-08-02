@@ -189,7 +189,7 @@ export default function ContactSection() {
             )}
             {showError && (
               <div className="mt-3.5 rounded-[10px] border border-[#ff6b6b] bg-[#ff6b6b]/15 px-4.5 py-3.5 text-[1.025rem] text-[#ffb3b3]">
-                ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือติดต่อเราโดยตรงทาง LINE / โทรศัพท์
+                ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง  หรือติดต่อเราโดยตรงทาง LINE / โทรศัพท์
               </div>
             )}
           </form>
