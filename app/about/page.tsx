@@ -59,7 +59,7 @@ export default function AboutPage() {
         tag="เพราะทุกงานคือโลกแห่งความมหัศจรรย์"
         backHref="/#home"
         backLabel="กลับหน้าแรก"
-        bgImage="/assets/about-hero.jpg"
+        bgImage="/assets/about-hero.webp"
       />
 
       <article className="mx-auto max-w-[960px] px-7 pt-16 pb-7.5">

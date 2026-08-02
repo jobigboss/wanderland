@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+/* Self-hosted "Prompt" font (thai + latin subsets, weights 300-800), bundled
+   via @fontsource instead of next/font/google. Each CSS file below declares
+   its own `unicode-range`, so the browser only ever fetches the subset file
+   actually needed for the text on the page — same behavior next/font/google
+   would produce, just without a build-time dependency on Google's servers. */
+@import "@fontsource/prompt/thai-300.css";
+@import "@fontsource/prompt/thai-400.css";
+@import "@fontsource/prompt/thai-500.css";
+@import "@fontsource/prompt/thai-600.css";
+@import "@fontsource/prompt/thai-700.css";
+@import "@fontsource/prompt/thai-800.css";
+@import "@fontsource/prompt/latin-300.css";
+@import "@fontsource/prompt/latin-400.css";
+@import "@fontsource/prompt/latin-500.css";
+@import "@fontsource/prompt/latin-600.css";
+@import "@fontsource/prompt/latin-700.css";
+@import "@fontsource/prompt/latin-800.css";
+
+:root {
+  --font-prompt: "Prompt", ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme {
   --color-blue: #1abcd3;
   --color-blue-bright: #3fd3e8;

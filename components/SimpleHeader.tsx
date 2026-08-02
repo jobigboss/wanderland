@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logo from "@/public/assets/logo-wanderland.png";
 import { SITE_CONFIG } from "@/lib/site-config";
 import TrackedLink from "@/components/analytics/TrackedLink";
@@ -18,12 +18,48 @@ const MENU = [
 export default function SimpleHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
   const closeMenu = () => setOpen(false);
 
+  // Focus management for the mobile menu: when it opens, move focus to the
+  // first link so keyboard/screen-reader users land inside the revealed
+  // content; when it closes, return focus to the toggle button. Escape closes.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
+    if (open) {
+      mobileNavRef.current?.querySelector<HTMLElement>("a")?.focus();
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          toggleRef.current?.focus();
+        }
+      };
+      document.addEventListener("keydown", onKeyDown);
+      return () => document.removeEventListener("keydown", onKeyDown);
+    }
+  }, [open]);
+
+  const closeMenuAndRestoreFocus = () => {
+    setOpen(false);
+    toggleRef.current?.focus();
+  };
+
+  useEffect(() => {
+    let ticking = false;
+    const applyScrollState = () => {
+      ticking = false;
+      setScrolled((prev) => {
+        const next = window.scrollY > 12;
+        return prev === next ? prev : next;
+      });
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(applyScrollState);
+    };
+    applyScrollState();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -60,10 +96,12 @@ export default function SimpleHeader() {
         </TrackedLink>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] md:hidden"
         >
           <span className={`h-[2px] w-[26px] rounded bg-white transition-transform duration-250 ${open ? "translate-y-[7px] rotate-45" : ""}`} />
@@ -73,12 +111,16 @@ export default function SimpleHeader() {
       </div>
 
       {open && (
-        <nav className="animate-menu-in flex max-h-[calc(100vh-74px)] flex-col overflow-auto border-t border-line bg-[#0a0b0d] px-7 pt-2.5 pb-5 text-[1.1rem] md:hidden">
+        <nav
+          ref={mobileNavRef}
+          id="mobile-menu"
+          className="animate-menu-in flex max-h-[calc(100vh-74px)] flex-col overflow-auto border-t border-line bg-[#0a0b0d] px-7 pt-2.5 pb-5 text-[1.1rem] md:hidden"
+        >
           {MENU.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              onClick={closeMenu}
+              onClick={closeMenuAndRestoreFocus}
               className="border-b border-line py-3.5 text-[#d8dbdd] transition-colors hover:text-blue"
             >
               {item.label}
@@ -88,7 +130,7 @@ export default function SimpleHeader() {
             href="/#contact"
             event="cta_click"
             eventPayload={{ cta_id: "consult_free", cta_location: "simple_header" }}
-            onClick={closeMenu}
+            onClick={closeMenuAndRestoreFocus}
             className="mt-4.5 inline-flex min-h-11 items-center justify-center rounded-full bg-blue px-6 py-[11px] text-center text-[.92rem] font-semibold text-[#02181c] transition hover:bg-blue-bright"
           >
             ปรึกษาฟรี
