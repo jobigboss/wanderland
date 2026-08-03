@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import fox from "@/public/assets/fox.png";
 
 const POINTS = [
   { n: "01", title: "ดูแลครบทุกขั้นตอน", desc: "วางแผน ผลิต หน้างาน จนสรุปผล จบในทีมเดียว" },
@@ -12,9 +14,23 @@ export default function WhySection() {
   return (
     <section id="about" className="border-y border-line bg-bg-2 py-15 min-[901px]:py-30">
       <div className="mx-auto max-w-[1240px] px-7">
-        <h2 className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-blue uppercase">
-          Why Choose Us
-        </h2>
+        <Reveal>
+          <span className="mb-5 inline-block text-[.865rem] font-medium tracking-[.34em] text-blue uppercase">
+            Why Choose Us
+          </span>
+          <h2 className="text-[clamp(2.125rem,5.4vw,4.325rem)] leading-[1.04] font-bold tracking-[-.01em] text-white uppercase">
+            ทำไมต้อง
+            <span className="mt-1 block [-webkit-text-stroke:1.5px_#fff] text-transparent">
+              W
+              <Image
+                src={fox}
+                alt="O"
+                className="mx-[.02em] inline-block h-[.85em] w-auto origin-center animate-fox-spin align-[-.14em] [filter:drop-shadow(0_0_12px_rgba(26,188,211,.45))]"
+              />
+              NDERLAND
+            </span>
+          </h2>
+        </Reveal>
         <div className="mt-12.5 grid grid-cols-1 items-center gap-9 min-[1025px]:grid-cols-2 min-[1025px]:gap-15">
           <Reveal>
             <p className="text-[1.475rem] leading-[1.6] font-light">
